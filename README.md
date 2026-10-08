@@ -1,62 +1,110 @@
-# 🚗 Smart Parking System
+# 🚗 Smart Parking System 
 
-A web-based Smart Parking System developed using Python and Flask to simplify parking management. The application allows users to submit parking requests, view parking station information, and register parking stations with capacity and pricing details.
+An IoT-based Smart Parking System that combines **ESP32, IR sensors, ultrasonic sensors, and a Python Flask web application** to detect vehicle presence, monitor multiple parking slots, and support parking management through Wi-Fi HTTP communication.
 
 ## 📌 Project Overview
 
-Finding and managing parking spaces can be challenging in busy areas. This project aims to make parking information and station management more convenient through a web application backed by an SQLite database.
+The Smart Parking System is designed to make parking monitoring more efficient by combining embedded hardware with a web-based management application.
 
-## ✨ Features
+The ESP32 processes sensor readings from IR and ultrasonic sensors to determine parking slot occupancy. Wi-Fi HTTP communication provides an interface for exchanging parking information between the embedded system and the web application.
 
-* **Parking Requests:** Submit vehicle and parking-related information.
-* **Parking Station Registration:** Register stations with manager details, address, capacity, and parking rates.
-* **Station Information:** Retrieve parking station details through an application endpoint.
-* **Database Management:** Store parking requests and station records using SQLite.
-* **Station Confirmation:** Generate a downloadable text confirmation file after station registration.
-* **Web Interface:** Access different parking-related pages through a Flask application.
-* **Input Validation:** Check required station registration fields before saving data.
+The project demonstrates the integration of microcontrollers, sensors, IoT communication, backend programming, and database management.
 
-## 🛠️ Technologies Used
+## ✨ Implemented Features
 
-| Technology              | Purpose                             |
-| ----------------------- | ----------------------------------- |
-| Python                  | Backend programming                 |
-| Flask                   | Web application framework           |
-| SQLite                  | Database management                 |
-| HTML / CSS / JavaScript | Web interface                       |
-| Jinja2 Templates        | Dynamic page rendering              |
-| Git & GitHub            | Version control and project hosting |
+### 🔌 Hardware and Embedded System
 
-## 📂 Project Structure
+* **ESP32 Microcontroller:** Processes sensor inputs and controls the parking detection logic.
+* **IR Sensor Integration:** Detects nearby vehicles using infrared obstacle detection.
+* **Ultrasonic Sensor Integration:** Measures distance to help verify vehicle presence.
+* **Multiple Parking Slots:** Supports monitoring more than one parking space.
+* **Occupancy Detection:** Uses sensor readings to determine whether a parking slot is occupied or vacant.
+* **Wi-Fi Connectivity:** Uses the ESP32's wireless connectivity for network communication.
+
+### 💻 Software and Web Application
+
+* **Python Flask Application:** Provides the web-based parking management interface.
+* **SQLite Database:** Stores parking-related application records.
+* **HTTP Communication:** Supports communication between the ESP32 and the web application when the endpoint integration is configured.
+* **Parking Management:** Includes parking request and parking station registration functionality.
+
+*Note: Live sensor updates on the website, automatic database synchronization, and end-to-end hardware-to-web integration should be marked as implemented only after they have been tested successfully.*
+
+## 🛠️ Hardware Components
+
+| Component                    | Purpose                                 |
+| ---------------------------- | --------------------------------------- |
+| ESP32 Development Board      | Main controller and Wi-Fi communication |
+| IR Obstacle Sensors          | Detect vehicle presence near a slot     |
+| HC-SR04 Ultrasonic Sensors   | Measure distance for vehicle detection  |
+| Breadboard / Prototype Board | Circuit prototyping                     |
+| Jumper Wires                 | Electrical connections                  |
+| USB Power Supply             | Power and firmware upload               |
+
+## 💻 Software and Technologies
+
+| Technology            | Application                      |
+| --------------------- | -------------------------------- |
+| Embedded C/C++        | ESP32 firmware                   |
+| Arduino IDE           | Firmware development and upload  |
+| Python                | Backend programming              |
+| Flask                 | Web application framework        |
+| SQLite                | Database management              |
+| HTML, CSS, JavaScript | Web interface                    |
+| HTTP over Wi-Fi       | Hardware-to-server communication |
+| Git and GitHub        | Version control                  |
+
+## 🏗️ System Architecture
 
 ```text
-Smart-parking-system/
-│
-├── app.py                  # Main Flask application
-├── parking.db              # SQLite database
-├── requirements.txt        # Python dependencies
-├── Templates/              # HTML templates
-├── downloads/              # Generated confirmation files
-└── README.md               # Project documentation
+           VEHICLE / PARKING SLOT
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+      IR SENSOR          HC-SR04 SENSOR
+          |                   |
+          +---------+---------+
+                    |
+                    v
+              ESP32 BOARD
+        Sensor Reading & Logic
+                    |
+                    v
+              Wi-Fi / HTTP
+                    |
+                    v
+            PYTHON FLASK APP
+                    |
+                    v
+             SQLITE DATABASE
+                    |
+                    v
+          PARKING MANAGEMENT UI
 ```
 
-*Note: The `downloads/` directory is created automatically when the application runs.*
+The diagram shows the intended data flow. Actual real-time updates depend on the ESP32 firmware, Flask API endpoints, and database integration working together.
 
-## ⚙️ Installation and Setup
+## ⚙️ Working Principle
+
+1. The IR and ultrasonic sensors monitor the detection area of each parking slot.
+2. The ESP32 reads the sensor outputs and distance measurements.
+3. The occupancy logic evaluates the readings to classify a slot as occupied or vacant.
+4. The ESP32 connects to a Wi-Fi network.
+5. Parking status can be transmitted to a Flask HTTP endpoint.
+6. The Flask application can process received data and update the SQLite database.
+7. The web interface can display parking information when the live data integration is implemented and verified.
+
+## 🚀 Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Rupam4604/Smart-parking-system.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd Smart-parking-system
 ```
 
-### 3. Create a virtual environment
+### 2. Create a Python virtual environment
 
 ```bash
 python -m venv venv
@@ -68,70 +116,78 @@ Activate it on Windows:
 venv\Scripts\activate
 ```
 
-On Linux or macOS:
-
-```bash
-source venv/bin/activate
-```
-
-### 4. Install dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Run the application
+### 4. Run the Flask application
 
 ```bash
 python app.py
 ```
 
-Open your browser and visit:
+Open your browser:
 
 ```text
 http://127.0.0.1:5000/
 ```
 
-## 🔄 Application Workflow
+### 5. Configure the ESP32 hardware
 
-1. Launch the Flask web application.
-2. Open the parking interface.
-3. Submit parking request information or register a parking station.
-4. Store the submitted information in the SQLite database.
-5. Retrieve available station information through the application.
-6. Generate and download the station registration confirmation when applicable.
+1. Install the ESP32 board package in Arduino IDE.
+2. Connect the IR and HC-SR04 sensors to the configured GPIO pins.
+3. Configure the Wi-Fi SSID and password.
+4. Configure the Flask server's reachable IP address and HTTP endpoint.
+5. Upload the firmware and inspect sensor readings in Serial Monitor.
+6. Test HTTP communication and verify that the received occupancy data is processed correctly.
 
-## 🎯 Learning Outcomes
+**Hardware safety:** The HC-SR04 Echo output is typically 5 V, while ESP32 GPIO inputs are not 5 V tolerant. Use a suitable voltage divider or level shifter on the Echo connection.
 
-This project provides practical experience with:
+## 🧪 Testing and Verification
 
-* Python backend development.
-* Flask routes and HTTP requests.
-* SQLite database operations.
-* HTML template rendering.
-* Form handling and input validation.
-* File generation and downloads.
-* Organizing and documenting a software project.
+* Verify IR sensor output when a vehicle enters and leaves a slot.
+* Check ultrasonic distance measurements at different vehicle distances.
+* Test occupied and vacant states for each parking slot.
+* Verify Wi-Fi connectivity and HTTP request responses.
+* Confirm that the Flask endpoint receives valid parking data.
+* Confirm database updates and dashboard status, if those integrations are enabled.
 
-## 🚀 Future Improvements
+## 🚧 Planned Enhancements
 
-* Integrate real-time parking slot detection using IR or ultrasonic sensors.
-* Add an ESP32 or Arduino-based hardware monitoring system.
-* Implement secure user authentication and administrator access.
-* Display live parking availability on a dashboard.
-* Add QR-code-based vehicle entry and exit.
-* Implement automated parking fee calculation.
-* Deploy the application to a cloud hosting platform.
+The following features are future improvements unless already implemented and verified:
+
+* Real-time parking occupancy updates on the website.
+* Automatic synchronization between ESP32 sensor readings and SQLite records.
+* Live dashboard displaying occupied, vacant, and total slots.
+* Vehicle entry and exit history.
+* RFID-based vehicle identification.
+* Parking duration tracking and automatic fee calculation.
+* Cloud-based monitoring and analytics.
+* Improved sensor filtering and fault detection.
+
+## 🎯 Skills Demonstrated
+
+* ESP32 microcontroller programming
+* IR and ultrasonic sensor interfacing
+* Digital input handling and distance measurement
+* Embedded C/C++ development
+* Wi-Fi networking and HTTP communication
+* Python and Flask application development
+* SQLite database management
+* Hardware–software integration
+* IoT system design and debugging
 
 ## 👨‍💻 Author
 
 **Rupam Ghosh**
 
-B.Tech in Electronics & Communication Engineering
+B.Tech in Electronics & Communication Engineering, 2026
 
 * GitHub: [@Rupam4604](https://github.com/Rupam4604)
 * Project Repository: [Smart Parking System](https://github.com/Rupam4604/Smart-parking-system)
 
 ## 📄 License
 
-This project is intended for educational and portfolio purposes. Add a specific open-source license if you wish to define reuse and distribution permissions.
+This project is developed for educational and portfolio purposes. Add an open-source license if you intend to permit reuse and redistribution.
